@@ -3,76 +3,119 @@
 ![Course](https://img.shields.io/badge/Course-Compiler%20Construction-0ea5e9)
 ![Type](https://img.shields.io/badge/Type-Multi%20Deliverable-16a34a)
 
-A multi-stage compiler coursework project covering frontend analysis, middle-end transformations, and backend-oriented outputs.
+A multi-stage compiler coursework project covering frontend analysis and middle-end compiler processing. The repository preserves the original deliverable-oriented structure while documenting the major compiler concepts demonstrated.
 
-## Problem Statement
+## What This Project Demonstrates
 
-Design and implement a compiler pipeline that demonstrates key phases: lexical analysis, parsing, semantic checks, AST processing, intermediate representation, and optimization.
-
-## Solution Overview
-
-The project is organized by deliverables representing compiler phases. Each stage builds conceptual and implementation depth while preserving coursework submission structure.
-
-## Features
-
-- Lexical analysis and tokenization workflow
+- Lexical analysis and tokenization
 - Grammar parsing and syntax validation
-- Semantic checks and compiler diagnostics
-- Intermediate representation and optimization steps
-- Stage-wise command execution reference
+- Semantic analysis and compiler diagnostics
+- Abstract Syntax Tree (AST) processing
+- Intermediate representation and quadruple generation
+- Optimization / middle-end processing where included in the deliverables
+- Stage-wise compiler workflow
 
-## Tech Stack
+## Compiler Pipeline
 
-- Lex/Flex
-- Yacc/Bison
-- GCC toolchain
-- Python (selected optimization/processing scripts)
+```text
+Source Program
+     │
+     ▼
+Lexical Analysis
+     │
+     ▼
+Syntax Analysis
+     │
+     ▼
+Semantic Analysis
+     │
+     ▼
+AST / Intermediate Representation
+     │
+     ▼
+Intermediate Code / Quadruples
+     │
+     ▼
+Further Compiler Processing
+```
 
 ## Project Structure
 
 ```text
 Compiler Project/
-|- Deliverable 1 Frontend/
-|- Deliverable 2 Middle-End/
-|- Deliverable 3 Backend/
-|- Commands.txt
-|- Grammar.pdf
+├── Deliverable 1 Frontend/
+│   ├── Lexical Analysis/
+│   ├── Syntax Analysis/
+│   └── Semantic Analysis/
+├── Deliverable 2 Middle-End/
+│   └── Intermediate Code Generation/
+│       ├── AST/
+│       └── Quadruple/
+├── Deliverable 3 Backend/
+├── Commands.txt
+└── Grammar.pdf
 ```
+
+Generated compiler artifacts such as `lex.yy.c` are retained where they form part of the coursework deliverables.
+
+## Tech Stack
+
+- **Lex/Flex** — lexical analysis
+- **Yacc/Bison** — parser-related stages where required
+- **C / GCC** — compiler implementations
+- **Python 3** — selected processing/optimization scripts where included
 
 ## Setup
 
-Install compiler tooling required by your deliverable environment:
+Install the tooling required by the deliverable you want to reproduce:
 
 - Flex/Lex
 - Bison/Yacc
 - GCC
-- Python 3 (if referenced by scripts)
+- Python 3 (for scripts that require it)
+
+A typical Flex-based workflow is:
+
+```bash
+flex lexer.l
+gcc lex.yy.c -o lexer
+./lexer
+```
+
+Exact commands can differ between deliverables; use `Commands.txt` and the source/test files in the relevant stage as the authoritative coursework workflow.
 
 ## Usage
 
-Run commands from `Commands.txt` in stage order.
+Run the deliverables in their intended stage order:
 
 1. Frontend compilation flow
-2. Middle-end transformations
-3. Backend or final-stage generation
+2. Middle-end / intermediate-code processing
+3. Backend or final-stage work where included
+
+## Documentation Notes
+
+This repository is intentionally kept in coursework submission structure rather than being repackaged as a production compiler. That makes individual deliverables and generated outputs easy to trace back to their course requirements.
 
 ## Limitations
 
-- Preserves course submission layout, not production compiler packaging.
 - Tooling assumptions may vary by local environment.
+- Not every deliverable necessarily uses the same build command.
+- The project is a coursework implementation, not a production compiler toolchain.
 
 ## Future Improvements
 
-- Add automated build scripts per deliverable.
-- Add sample input programs with expected outputs.
-- Add architecture diagram from source to final output.
+- Add automated build scripts for each deliverable
+- Add sample input programs with expected outputs
+- Add a compiler architecture diagram
+- Add a single reproducible build/check command
 
 ## License
 
-Currently portfolio and coursework use. Add an explicit LICENSE file for open reuse.
+Currently intended for portfolio and coursework use. Add an explicit LICENSE file if the project is later distributed for open reuse.
 
-## Contact
+## Author
 
-- Maintainer: Syed Muhammad Ali Naqvi
+**Syed Muhammad Ali Naqvi**
+
 - GitHub: https://github.com/AliShah1029384756
 - LinkedIn: https://linkedin.com/in/ali-naqvi-1a9576331
