@@ -1,6 +1,6 @@
 # Compiler Project
 
-> **Browser preview:** [Compiler lexical-analysis preview](https://alishah1029384756.github.io/AliShah1029384756/demos/#compiler) — standalone sample-data preview; not connected to the original backend.
+> **Browser preview:** [Compiler lexical-analysis preview](https://alishah1029384756.github.io/AliShah1029384756/demos/university-compiler/) — standalone sample-data preview; not connected to the original backend.
 
 
 ![Course](https://img.shields.io/badge/Course-Compiler%20Construction-0ea5e9)
